@@ -1,0 +1,22 @@
+program MJProgram
+	int x; int y;
+	char a, b;
+{
+	
+	int k () int c; {
+		c = 1;
+		return c+2;
+	}
+	
+	int main() {
+		a = 'R';
+		x = 3;
+		y = 2;
+		x = y + 2;
+		x++;
+		y = k() + 3;
+		print(y);
+		print(y);
+		return 0;
+	}
+}

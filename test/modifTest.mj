@@ -1,0 +1,217 @@
+program modifTest
+
+enum Broj { NULA, JEDAN, PET=5, DESET=10}
+
+const int nula = 0;
+const int jedan = 1;
+const int pet = 5;
+
+int niz[];
+final int finalNiz[];
+char nizch[];
+final char finalNizch[];
+bool flags[];
+
+
+int a;
+	
+{
+	void main()	
+		int bodovi;
+		int temp;
+		Broj nula, jedan;
+		bool bt;
+		int r;
+		int i;
+		int j;
+	{
+		// =======
+		// MODIF 1
+		// =======
+		
+		bodovi = 5;
+		
+		print(bodovi);
+		print(eol);
+		
+		niz = new int[3];
+		
+		niz[0] = 1;
+		niz[1] = 3;
+		niz[2] = 5;
+		
+		print(niz);
+		print(eol);
+		
+		niz[0] = niz[2] / 2;
+		
+		print(niz);
+		print(eol);
+		
+		print(niz, 0);
+		print(',');
+		print(' ');
+		print(niz, 1);
+		print(',');
+		print(' ');
+		print(niz, 2);
+		print(eol);
+		
+		nizch = new char[5];
+		
+		nizch[0] = 'S';
+		nizch[1] = 't';
+		nizch[2] = 'e';
+		nizch[3] = 'k';
+		nizch[4] = 'i';
+		
+		print(nizch);
+		print(' ');
+		print(nizch, 4);
+		print(nizch, 0);
+		print(' ');
+		print(1);
+		print(eol);
+		
+		print('~');
+		print(eol);
+		
+		// =======
+		// MODIF 2
+		// =======
+		
+		//dodaj test za niz duzine 0
+		
+		niz = new int[3];
+		
+		niz[0] = 1;
+		niz[1] = 5;
+		niz[2] = 3;
+				
+		print(#niz);
+		print(eol);
+		
+		nizch = new char[5];
+		
+		nizch[0] = 'S';
+		nizch[1] = 't';
+		nizch[2] = 'e';
+		nizch[3] = 'k';
+		nizch[4] = 'i';
+		
+		print(#nizch);
+		print(eol);
+		
+		niz = new int[2];
+		
+		print(#niz);
+		print(eol);
+		
+		niz = new int[0];
+		// print(niz[0]); // ovo npr daje out of bounds exception
+		
+		print(#niz); // stavio sam da se za nizove sa <=0 elemenata ispisuje 0, ali bi isto tako mogao da se stavi trap
+		print(eol);
+		
+		niz = new int[-1];
+		
+		print(#niz);
+		print(eol);
+		
+		print('~');
+		print(eol);
+		
+		// =======
+		// MODIF 3
+		// =======
+		
+		niz = new int[3];
+		
+		for(a = 0; a < len(niz); a++)
+			niz[a] = -a*5;
+		for(a = 0; a < len(niz); a++)
+			niz[a] = niz[a]*a;
+			
+		print(niz);
+		print(eol);
+			
+			
+		finalNiz = new int[3];
+		print(finalNiz);
+		print(eol);
+		
+		for(a = 2; a < finalNiz.length; a++)
+			finalNiz[a] = -10;
+			
+		print(finalNiz);
+		print(eol);
+		
+		for(a = 0; a < finalNiz.length; a++)
+			//finalNiz[a] = finalNiz[a]*a; // runtime exception za a = 2
+			{
+				if (a >= 2)
+					continue;
+				finalNiz[a] = 5 - a;
+			}
+			
+		print(finalNiz);
+		print(eol);
+			
+		
+		finalNizch = new char[3];
+		
+		for(a = 2; a < finalNizch.length; a++)
+			finalNizch[a] = chr(97 + a);
+			
+		print(finalNizch);
+		print(eol);
+			
+		for(a = 0; a < finalNizch.length; a++)
+			//finalNizch[a] = chr(97 + a); // runtime exception za a = 2
+			{
+				if (a >= 2)
+					continue;
+				finalNizch[a] = chr(97 + a);
+			}
+			
+		print(finalNizch);
+		print(eol);
+		
+		print('~');
+		print(eol);
+		
+		// =======
+		// MODIF 4
+		// =======
+		
+		niz = new int[3];
+		
+		niz[0] = 1;
+		niz[1] = 5;
+		niz[2] = 3;
+		
+		print(niz);
+		print(eol);
+		
+		niz^4;
+		
+		print(niz);
+		print(eol);
+		
+		niz^3;
+		
+		print(niz);
+		print(eol);
+		
+		//nizch^2; // greska
+		
+		print('~');
+		print(eol);
+		
+		// =======
+		// MODIF 5
+		// =======
+		
+		// uradi mozda
+	}
+}

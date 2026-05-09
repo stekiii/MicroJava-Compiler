@@ -1,0 +1,464 @@
+package rs.ac.bg.etf.pp1;
+
+import java_cup.runtime.*;
+import org.apache.log4j.*;
+
+// import java.io.*;
+import rs.ac.bg.etf.pp1.ast.*;
+
+
+parser code {:
+	
+	boolean errorDetected = false;
+	
+	Logger log = Logger.getLogger(getClass());
+   
+   
+    // slede redefinisani metodi za prijavu gresaka radi izmene teksta poruke
+     
+    public void report_fatal_error(String message, Object info) throws java.lang.Exception {
+      done_parsing();
+      report_error(message, info);
+    }
+  
+    public void syntax_error(Symbol cur_token) {
+        report_error("\nSintaksna greska", cur_token);
+    }
+  
+    public void unrecovered_syntax_error(Symbol cur_token) throws java.lang.Exception {
+        report_fatal_error("Fatalna greska, parsiranje se ne moze nastaviti", cur_token);
+    }
+
+    public void report_error(String message, Object info) {
+    	errorDetected = true;
+    	StringBuilder msg = new StringBuilder(message); 
+    	if (info instanceof Symbol)
+            msg.append (" na liniji ").append(((Symbol)info).left);
+        log.error(msg.toString());
+    }
+    
+    public void report_info(String message, Object info) {
+    	StringBuilder msg = new StringBuilder(message); 
+    	if (info instanceof Symbol)
+            msg.append (" na liniji ").append(((Symbol)info).left);
+        log.info(msg.toString());
+    }
+    
+:}
+
+scan with {:
+	Symbol s = this.getScanner().next_token();
+	if (s != null && s.value != null) 
+		log.info(s.toString() + " " + s.value.toString());
+	return s;
+:}
+
+terminal PROG, PRINT, RETURN, VOID;
+terminal BREAK, ENUM, ELSE, CONST, IF, NEW, READ, CONTINUE, FOR, LENGTH, SWITCH, CASE;
+
+terminal PLUS, ASSIGN, SEMI, COMMA, LPAREN, RPAREN, LBRACE, RBRACE;
+terminal MINUS, MUL, DIV, MOD, EQUAL, INEQUAL, GT, GTE, LT, LTE, AND, OR, INC, DEC, COLON, DOT, LSQBRAC, RSQBRAC, QUESTION;
+
+terminal HASH, FINAL, CARET, WHILE;
+
+terminal String IDENT;
+terminal Integer NUMBER;
+terminal Character CHAR;
+terminal Integer BOOL;
+
+nonterminal DeclList, MethodDeclList, GlobalVarDecl, GlobalVariableDeclaration, GlobalVariables;
+nonterminal ConstDecl, Constant, ConstantAssignment, Constants, NumberConstant, CharConstant, BoolConstant;
+nonterminal VarDecl, OptArrBrack, VariableDeclaration, Variables;
+nonterminal EnumDecl, EnumName, EnumInstances, EnumInstance, EnumAssignment;
+nonterminal MethodDecl, MethodType, FormPars, VarDeclList, StatementList, FormalParamList, FormalParamDecl;
+nonterminal Statement, DesignatorStatement, DesignatorStatementAssignment, SwitchStatementBeginning, ForStatementBeginning, OptDesignatorStatement, ElseStatement, SwitchCases, ActualPars, ActualParamList;
+nonterminal Assignop, Relop, Addop, Mulop;
+nonterminal ElseStatementElseKeyword, SemiBeforeOptDesignatorStatement, SemiBeforeOptCondition, RparenBeforeStatement, ConditionExprColon, LbraceBeforeCases, SwitchCaseNumberConstant;
+nonterminal OptFinal, WhileStatementBeginning, ForEachContent;
+
+nonterminal Program, ProgName;
+nonterminal rs.etf.pp1.symboltable.concepts.Struct Factor, UnaryFactor, Term, TermExpr, Expr, PrintParams, CondFact, CondTerm, Condition, IfCondition, OptCondition, Type, ConditionHelper, CondTermHelper;
+nonterminal rs.etf.pp1.symboltable.concepts.Obj Designator, FunctionCallDesignator, MethodName, ArrayDesignatorNameLength, ArrayDesignatorNameArray;
+
+precedence left ELSE;
+
+Program ::= (Program) PROG ProgName:p DeclList LBRACE MethodDeclList RBRACE 
+;
+
+ProgName ::= (ProgName) IDENT:pName 
+;
+
+DeclList ::=	(ConstDelcarations) DeclList ConstDecl
+				|
+				(VarDeclarations) DeclList GlobalVarDecl
+				|
+				(EnumDeclarations) DeclList EnumDecl
+				|
+				(NoDeclarations)/* epsilon */
+;
+
+Type ::=	(Type) IDENT:typeName 
+;
+
+
+ConstDecl ::=	(ConstDecl) CONST Type:constType Constants SEMI
+;
+
+ConstantAssignment ::=	(ConstantAssignment) IDENT:constName ASSIGN Constant
+;
+
+Constants ::=	(MoreConstants) Constants COMMA ConstantAssignment
+				|
+				(SingleConstant) ConstantAssignment
+;
+
+Constant ::=	(ConstantNumberConstant) NumberConstant
+				|
+				(ConstantCharConstant) CharConstant
+				|
+				(ConstantBoolConstant) BoolConstant
+;
+
+NumberConstant ::=	(NumberConstant) NUMBER:num
+;
+
+CharConstant ::=	(CharConstant) CHAR:ch
+;
+
+BoolConstant ::=	(BoolConstant) BOOL:bool
+;
+
+
+
+GlobalVarDecl ::=	(GoodGlobalVarDecl) OptFinal Type:varType GlobalVariableDeclaration GlobalVariables SEMI
+;
+
+OptFinal ::=	(YesOptFinal) FINAL
+				|
+				(NoOptFinal) /* epsilon */
+;
+
+GlobalVariableDeclaration ::=	(GoodGlobalVariableDeclaration) IDENT:varName OptArrBrack
+								|
+								(BadGlobalVariableDeclaration) error:e 
+								{: parser.log.debug("Uspesan oporavak od greske pri definisanju globalne promenljive, u liniji : " + eleft); :}
+;
+
+GlobalVariables ::=	(GoodGlobalVariables) GlobalVariables COMMA GlobalVariableDeclaration
+					|
+					(NoGlobalVariable) /* epsilon */
+;
+
+
+
+VarDecl ::=		(VarDecl) Type:varType Variables SEMI
+;
+
+Variables ::=	(MoreVariables) Variables COMMA VariableDeclaration
+				|
+				(SingleVariable) VariableDeclaration
+;
+
+VariableDeclaration ::=	(VariableDeclaration) IDENT:varName OptArrBrack
+;
+
+OptArrBrack ::=	(YesArrBrack) LSQBRAC RSQBRAC
+				|
+				(NoArrBrack) /* epsilon */
+;
+
+
+
+EnumDecl ::=	(EnumDecl) ENUM EnumName LBRACE EnumInstances RBRACE
+;
+
+EnumName ::=	(EnumName) IDENT:enumName
+;
+
+EnumInstances ::=	(MoreEnumInstances) EnumInstances COMMA EnumInstance
+					|
+					(SingleEnumInstance) EnumInstance
+;
+
+EnumInstance ::=	(EnumInstance) IDENT:instName EnumAssignment
+;
+
+EnumAssignment ::=	(YesEnumAssignment) ASSIGN NumberConstant
+					|
+					(NoEnumAssignment) /* epsilon */
+;
+
+
+
+MethodDeclList ::=	(MethodDeclarations) MethodDeclList MethodDecl
+					|
+					(NoMethodDeclarations) /* epsilon */
+;
+
+MethodDecl ::= (MethodDecl) MethodType MethodName LPAREN FormPars RPAREN VarDeclList LBRACE StatementList RBRACE 
+;
+
+MethodName ::=	(MethodName) IDENT:methName
+;
+
+MethodType ::=	(ReturnMethodType) Type:retType
+				|
+				(VoidMethodType) VOID:noRet
+;
+
+FormPars ::=	(YesFormPars) FormalParamList
+				|
+				(NoFormPars) /* epsilon */
+;
+
+FormalParamList ::=	(MoreFormalParams) FormalParamList COMMA FormalParamDecl
+					|
+					(SingleFormalParam) FormalParamDecl
+;
+					
+FormalParamDecl ::= (GoodFormalParamDecl) Type IDENT OptArrBrack
+					|
+					(BadFormalParamDecl) error:e
+					{: parser.log.debug("Uspesan oporavak od greske pri deklaraciji formalnih parametara, u liniji : " + eleft); :}
+;
+
+VarDeclList ::=	(YesVarDeclList) VarDeclList VarDecl
+				|
+				(NoVarDeclList) /* epsilon */
+;
+
+StatementList ::=	(YesStatementList) StatementList Statement 
+					|
+				  	(NoStatementList) /* epsilon */
+;
+
+
+
+Statement ::=	(DesignatorStatementOp) DesignatorStatement SEMI 
+			  	|
+			  	(IfStatement) IF LPAREN IfCondition RPAREN Statement ElseStatement
+			  	|
+			  	(BreakStatement) BREAK SEMI
+			  	|
+			  	(ContinueStatement) CONTINUE SEMI
+			  	|
+			  	(ReturnNoExpr) RETURN SEMI
+			  	|
+			  	(ReturnExpr) RETURN Expr:t SEMI
+			  	|
+			  	(ReadStatement) READ LPAREN Designator RPAREN SEMI
+			  	|
+			  	(PrintStatement) PRINT LPAREN PrintParams RPAREN SEMI
+			  	|
+			  	(SwitchStatement) SwitchStatementBeginning LPAREN Expr RPAREN LbraceBeforeCases SwitchCases RBRACE
+			  	|
+			  	(ForStatement) ForStatementBeginning LPAREN OptDesignatorStatement SemiBeforeOptCondition OptCondition SemiBeforeOptDesignatorStatement OptDesignatorStatement RparenBeforeStatement Statement
+			  	|
+			  	(WhileStatement) WhileStatementBeginning LPAREN Condition RPAREN Statement
+			  	|
+			  	(ForEach) ForStatementBeginning LPAREN ForEachContent RPAREN Statement
+			  	|
+			  	(StatementBlock) LBRACE StatementList RBRACE
+			  	|
+			  	(ErrAssignment) Designator Assignop error SEMI
+			  	/* {: parser.log.debug("Uspesan oporavak od greske pri dodeli vrednosti."); :} */
+;
+
+ForEachContent ::=	(ForEachContent) Designator COLON Designator
+;
+
+WhileStatementBeginning ::=	(WhileStatementBeginning) WHILE
+;
+
+SemiBeforeOptCondition ::=	(SemiBeforeOptCondition) SEMI
+;
+
+SemiBeforeOptDesignatorStatement ::=	(SemiBeforeOptDesignatorStatement) SEMI
+;
+
+RparenBeforeStatement ::=	(RparenBeforeStatement) RPAREN
+;
+
+LbraceBeforeCases ::=	(LbraceBeforeCases) LBRACE
+;
+
+SwitchStatementBeginning ::=	(SwitchStatementBeginning) SWITCH
+;
+
+ForStatementBeginning ::=	(ForStatementBeginning) FOR
+;
+
+IfCondition ::=	(GoodIfCondition) Condition
+				|
+				(BadIfCondition) error:e
+				{: parser.log.debug("Uspesan oporavak od greske kod uslova if konstrukcije, u liniji : " + eleft); :}
+;
+
+ElseStatement ::=	(YesElseStatement) ElseStatementElseKeyword Statement
+					|
+					(NoElseStatement) /* epsilon */
+;
+
+ElseStatementElseKeyword ::=	(ElseStatementElseKeyword) ELSE
+;
+			  	
+DesignatorStatement ::=	(AssignStatement) DesignatorStatementAssignment
+						|
+						(FunctionCall) FunctionCallDesignator LPAREN ActualPars RPAREN
+						|
+						(IncStatement) Designator INC
+						|
+						(DecStatement) Designator DEC
+						|
+						(CaretStatement) Designator CARET NumberConstant
+;
+
+DesignatorStatementAssignment ::=	(GoodDesignatorStatementAssignment) Designator Assignop Expr
+									|
+									(BadDesignatorStatementAssignment) error:e
+									{: parser.log.debug("Uspesan oporavak od greske pri dodeli vrednosti, u liniji : " + eleft); :}
+;
+
+
+OptDesignatorStatement ::=	(YesDesignatorStatement) DesignatorStatement
+							|
+							(NoDesignatorStatement) /* epsilon */
+;
+
+OptCondition ::=	(YesCondition) Condition
+					|
+					(NoCondition) /* epsilon */
+;
+
+PrintParams ::=	(MorePrintParams) Expr COMMA NumberConstant
+				|
+				(SinglePrintParam) Expr
+;
+
+
+SwitchCases ::= (MoreSwitchCases) SwitchCases CASE SwitchCaseNumberConstant COLON StatementList
+				|
+				(NoSwitchCases) /* epsilon */
+;
+
+SwitchCaseNumberConstant ::=	(SwitchCaseNumberConstant) NumberConstant
+;
+
+Condition ::=	(Condition) ConditionHelper
+;
+
+ConditionHelper ::=	(MoreConditions) ConditionHelper OR CondTerm
+				|
+				(SingleCondition) CondTerm
+;
+
+CondTerm ::=	(CondTerm) CondTermHelper
+;
+
+CondTermHelper ::=	(MoreCondTerms) CondTermHelper AND CondFact
+				|
+				(SingleCondTerm) CondFact
+;
+
+CondFact ::=	(RelopCondFact) TermExpr Relop TermExpr
+				|
+				(SingleCondFact) TermExpr
+;
+
+Expr ::=	(TermOpExpr) TermExpr
+			|
+			(ConditionExpr) Condition QUESTION Expr ConditionExprColon Expr
+;
+
+ConditionExprColon ::= (ConditionExprColon) COLON
+;
+			  
+TermExpr ::=	(MoreExprs) TermExpr Addop Term
+		 		|
+		 		(SingleExpr) Term
+;	
+
+Term ::=	(MoreTerms) Term Mulop UnaryFactor
+			|
+			(SingleTerm) UnaryFactor 
+;
+
+UnaryFactor ::=	(YesUnaryFactor) MINUS Factor
+				|
+				(NoUnaryFactor) Factor
+;
+
+Factor ::=	(ValueFactor) Designator
+			|
+			(MaxArrElem) HASH Designator
+			|
+			(MethodFactor) FunctionCallDesignator ActualPars RPAREN
+			|
+			(NumberFactor) NumberConstant
+			|
+		   	(CharFactor) CharConstant
+		   	|
+		   	(BoolFactor) BoolConstant
+		   	|
+		   	(NewFactor) NEW Type LSQBRAC Expr RSQBRAC
+		    |
+		   	(ExprFactor) LPAREN Expr RPAREN
+;
+
+FunctionCallDesignator ::=	(FunctionCallDesignator) Designator LPAREN
+;
+
+ActualPars ::=	(YesActualPars) ActualParamList 
+				| 
+			   	(NoActualPars) /* epsilon */ 
+;
+			   
+ActualParamList ::=	(MoreActualParams) ActualParamList COMMA Expr
+					|
+					(SingleActualParam) Expr
+;
+
+
+
+Designator ::=	(SimpleDesignator) IDENT:name
+				|
+				(EnumInstanceDesignator) IDENT DOT IDENT
+				|
+				(LengthDesignator) ArrayDesignatorNameLength LENGTH
+				|
+				(ArrayDesignator) ArrayDesignatorNameArray Expr RSQBRAC
+;
+
+ArrayDesignatorNameLength ::=	(ArrayDesignatorNameLength) IDENT DOT
+;
+
+ArrayDesignatorNameArray ::=	(ArrayDesignatorNameArray) IDENT LSQBRAC
+;
+
+Assignop ::=	(Assignop) ASSIGN
+;
+
+Relop ::=	(RelopEq) EQUAL
+			|
+			(RelopInEq) INEQUAL
+			|
+			(RelopGt) GT
+			|
+			(RelopGte) GTE
+			|
+			(RelopLt) LT
+			|
+			(RelopLte) LTE
+;
+
+Addop ::=	(AddopPlus) PLUS
+			|
+			(AddopMinus) MINUS 
+;
+
+Mulop ::=	(MulopMul) MUL
+			|
+			(MulopDiv) DIV
+			|
+			(MulopMod) MOD  
+; 

@@ -1,0 +1,22 @@
+program MJ
+
+const int konstantanBroj = 5;
+int a, b, c[];
+char d, f[];
+enum Broj { NULA, JEDAN, PET=5, DESET=10 }
+Broj nula, jedan;
+
+{
+	int square(int i){
+		if (i == 1)
+			return i * i;
+	}
+
+	void main() int i, j, r, t[]; {
+		t = new int[3];
+		r = 1;
+		d = 'A';
+		
+		square(r + 1);
+	}
+}

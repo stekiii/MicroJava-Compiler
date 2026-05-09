@@ -1,0 +1,226 @@
+program MJ
+
+const int konstantanBroj = 5;
+int a, b, c[];
+char d, f[];
+enum Broj { NULA, JEDAN, PET=5, DESET=10 }
+Broj nula, jedan;
+
+{
+	int square(int i){
+		return i * i;
+	}
+	
+	int foo1(int a, bool b) bool finish; int arr1[], eol; {
+		return 5; 
+	}	
+	
+	bool foo2(){
+		return true;
+	}
+	
+	int foo3(int a, bool b, int c, bool d, int e) {
+		a = c;
+		return a;
+	}
+	
+	int foo4(bool arrb[], bool b){
+		b = b;
+		b = arrb[1];
+		return 1;
+	}
+
+	void main() int i, j, r, t[], niz[]; {
+		t = new int[3];
+		r = 1;
+		d = 'A';
+		
+		r++;
+		
+		//for(r = 1; r <=3; r++){
+			t[r-1] = r * r;
+		//}
+		
+		read(r);
+		
+		t[r+1]++;
+		
+		print(d, 5);
+		print(t[1], 2);
+		print(square(t[1]), 3);
+		
+		nula = Broj.JEDAN;
+		jedan = nula;
+				
+		print(eol);
+		print(eol);
+		print(eol);
+		if(jedan == 1){
+			print(1); print('a'); print(eol);
+		}
+		else{
+			print(1); print('b'); print(eol);
+		}
+		if(jedan == 1 && nula == 1){
+			print(2); print(eol);
+		}
+		if(jedan == 1 && nula == 0){
+			print(3); print(eol);
+		}
+		if(jedan == 1 && nula == 1 || nula == 0){
+			print(4); print(eol);
+		}
+		if(jedan == 1 && nula == 0 || nula == 1){
+			print(5); print(eol);
+		}
+		if(nula == 0 || jedan == 0 || konstantanBroj >= 5){
+			print(6); print(eol);
+		}
+		if(nula == 0 || jedan == 0 || konstantanBroj > 5){
+			print(7); print(eol);
+		}
+		if(konstantanBroj > 5 || jedan == 0 || nula == 0){
+			print(8); print('a'); print(eol);
+			
+			if(konstantanBroj <= 5){
+				print(8); print('a'); print('a'); print(eol);
+			}
+			else{
+				print(8); print('a'); print('b'); print(eol);
+			}
+		}
+		else{
+			print(8); print('b'); print(eol);
+			
+			if(konstantanBroj <= 5){
+				print(8); print('b'); print('a'); print(eol);
+			}
+			else{
+				print(8); print('b'); print('b'); print(eol);
+			}
+		}
+		
+		print(eol);
+		for(i = 1; i <= 5; i++){
+			print(chr(97 + i));
+			print(i <= 3 ? i < 2 ? 1 : 2 : i <= 4 ? 3 : 4);
+			print(' ');
+		}
+		
+		print(eol);
+		for(i = 1; ; i++){
+			if(i >= 2 && i <= 3)
+				continue;
+		
+			print(chr(97 + i));
+			
+			if(i == 5)
+				break;
+		}
+		
+		print(eol);
+		for(i = 1; i <= 5;){
+			print(chr(97 + i));
+			
+			j = i;
+			for(; j <= 8 ; j = j * 2)
+				print(j);
+				
+			print(' ');
+			
+			i++;
+		}
+		
+		print(eol);
+		for(i = 1; i <= 10; i++){
+			if(i == 3)
+				continue;
+			
+			print(chr(97 + i));
+			
+			for(j = 1; ; j = j * 2){
+				if(j >= 16)
+					break;
+			
+				if(j == i)
+					continue;
+					
+				print(j);
+			}
+				
+			print(' ');
+			
+			if(i >= 5)
+				break;
+		}
+		
+		r = 4;
+		print(eol);
+		for(i = 1; i <= 7; i++){
+			switch(i){
+				case 1:
+					print('a');
+					break;
+				case 2:
+					print('b');
+				case 3:
+					print('c');
+					break;
+				case 4:
+					print('d');
+					for(j = 0; j < 5; j++){
+						if(j == 2)
+							continue;
+					
+						print(j);
+						
+						if(j >= 3)
+							break;
+					}
+				case 5:
+					print('e');
+					switch(r){
+						case 1:
+							print('-'); print(1);
+							break;
+						case 2:
+							print('-'); print(2);
+							break;
+						case 3:
+							print('-'); print(3);
+					}
+					break;
+				case 6:
+					print('f');
+					continue;
+				case 7:
+					print('g');
+			}
+			print(' ');
+			
+			r--;
+		}
+		
+		print(eol);
+		
+		niz = new int[5];
+		
+		niz[0] = 1;
+		niz[1] = 5;
+		niz[2] = 3;
+		niz[3] = 4;
+		niz[4] = 2;
+		
+		r = 0;
+		for(;true;){
+			if(r >= 3)
+				break;
+				
+			print(niz[r]);
+			print(' ');
+			
+			
+			r++;
+		}
+	}
+}

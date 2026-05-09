@@ -1,0 +1,111 @@
+program Test1
+const int A = 5, B = 10;
+const bool fact = true;
+const char constc = 'A';
+enum Colors { RED = 1, GREEN, BLUE = 5 }
+enum Broj { NULA, JEDAN, PET=5, DESET=10 }
+
+int x, y[], z;
+char c;
+bool flag;
+Colors boja;
+// int eol;
+int bodovi;
+Broj nula, jedan;
+{
+	int foo1(int a, bool b) bool finish; int arr1[], eol; {
+		return 5; 
+	}	
+	
+	bool foo2(){
+		return true;
+	}
+	
+	int foo3(int a, bool b, int c, bool d, int e) {
+		a = c;
+		return a;
+	}
+	
+	int foo4(bool arrb[], bool b){
+		b = b;
+		b = arrb[1];
+		return 1;
+	}
+
+    void main() int i, arr2[]; bool arr3[]; {
+       	i=7;
+		arr3 = null;
+        y = new int[10];
+        y[0] = A + B;
+        x = y[0] > 10 ? y[0] : 10;
+		x = i + arr2[1] * y[0];
+
+        if (x >= 10 && flag || A < B) {
+            print(x);
+        } else {
+            print(B, 5);
+        }
+        
+        // i = x++; // NE RADI??? mozda i ne treba?
+        
+        i = foo1(i, flag);
+        //c = foo1(i, flag);
+        
+        i = Colors.RED;
+        boja = Colors.BLUE;
+        i++;
+        //boja++;
+        //Colors.BLUE++;
+        //Colors.BLUE = i;
+        boja = x;
+
+        i = foo1(i, flag); //i = foo1(flag, i);
+		foo1(i, flag); //foo1(flag, i);
+		foo1(foo1(i, flag), flag);
+		foo1(i, foo2());
+		i = foo1(foo1(i, foo2()),flag);
+		
+		foo3(foo1(foo1(i, foo2()),flag), foo2(), foo1(foo1(i, foo2()),flag), foo2(), foo1(foo1(i, foo2()),flag));
+		i = foo3(foo1(foo1(i, foo2()),flag), foo2(), foo1(foo1(i, foo2()),flag), foo2(), foo1(foo1(i, foo2()),flag));
+
+
+		nula = Broj.NULA;
+		jedan = Broj.JEDAN;
+		bodovi = 0;
+		bodovi++;
+		bodovi = bodovi + jedan;
+		//bodovi = bodovi + jedan;
+		//bodovi = bodovi * pet;
+
+
+        for (i = 0; i < 10; i++) {
+            y[i]++;
+        }
+        
+        len(arr2);
+        ord(constc);
+        chr(i);
+        
+        switch(i){
+        	case 1:
+	        	foo2();
+	        	break;
+        	case 2:
+	        	foo2();
+	        	switch(Colors.GREEN){
+	        		case 1:
+	        			foo2();
+	        			break;
+	        		case 3:
+	        			foo2();
+	        			break;
+	        		case 2:
+	        			break;	        	
+	        	}
+        	case 3:
+        		foo2();
+        }
+
+        return;
+    }
+}

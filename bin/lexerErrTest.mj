@@ -1,0 +1,28 @@
+program MJProgram
+	int x; int y;
+	char a, b;
+{	
+	void main() {
+		b = 'A';
+		a = '$%R';
+		x = 3;$/
+		y = 2;$:
+		x = y + $.2;
+		x++;$?
+		$*
+		$/
+		$+
+		+
+		$-
+		${
+		$(
+		$}
+		$)
+		$>
+		$<
+		$=
+		print(y);
+		
+		return;
+	}
+}

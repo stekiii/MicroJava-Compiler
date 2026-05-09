@@ -1,0 +1,250 @@
+program modifTest
+
+enum Broj { NULA, JEDAN, PET=5, DESET=10}
+
+const int nula = 0;
+const int jedan = 1;
+const int pet = 5;
+
+int niz[];
+final int finalNiz[];
+char nizch[];
+final char finalNizch[];
+bool flags[];
+
+
+int a;
+	
+{
+	void main()	
+		int bodovi;
+		int temp;
+		Broj nula, jedan;
+		bool bt;
+		int r;
+		int i;
+		int j;
+		char ch;
+	{
+		// =======
+		// MODIF B
+		// =======
+		
+		// =======
+		// MODIF 1
+		// =======
+		
+		niz = new int[5];
+		
+		niz[0] = 1;
+		niz[1] = 5;
+		niz[2] = 3;
+		niz[3] = 4;
+		niz[4] = 2;
+		
+		r = -1;
+		while(r < niz.length - 1){
+			r++;
+			if(r == 3)
+				continue;
+			print(niz[r]);
+			print(' ');
+		}
+		
+		print(eol);
+		
+		r = 0;
+		while(true){
+			if(r >= 3)
+				break;
+				
+			print(niz[r]);
+			print(' ');
+			
+			
+			r++;
+		}
+		
+		print(eol);
+		
+		i = -1;
+		while(i <= 10){
+			i++;
+			if(i == 3)
+				continue;
+			
+			print(chr(97 + i));
+			
+			j = 0;
+			while(true){
+				j = j == 0 ? 1 : j * 2;
+				
+				if(j == i)
+					continue;
+				
+				if(j >= 16)
+					break;
+					
+				print(j);
+			}
+				
+			print(' ');
+			
+			if(i >= 5)
+				break;
+		}
+		
+		r = 4;
+		print(eol);
+		i = 0;
+		while(i <= 7){
+			i++;
+			switch(i){
+				case 1:
+					print('a');
+					break;
+				case 2:
+					print('b');
+				case 3:
+					print('c');
+					break;
+				case 4:
+					print('d');
+					j = -1;
+					while(j < 5){
+						j++;
+						if(j == 2)
+							continue;
+					
+						print(j);
+						
+						if(j >= 3)
+							break;
+					}
+				case 5:
+					print('e');
+					switch(r){
+						case 1:
+							print('-'); print(1);
+							break;
+						case 2:
+							print('-'); print(2);
+							break;
+						case 3:
+							print('-'); print(3);
+					}
+					break;
+				case 6:
+					print('f');
+					continue;
+				case 7:
+					print('g');
+			}
+			print(' ');
+			
+			r--;
+		}
+		print(eol);
+		
+		
+		print('~');
+		print(eol);
+		
+		// =======
+		// MODIF 2
+		// =======
+		
+		niz = new int[5];
+		
+		niz[0] = 1;
+		niz[1] = 5;
+		niz[2] = 3;
+		niz[3] = 4;
+		niz[4] = 2;
+		
+		for(r : niz){
+			if(r == 4)
+				continue;
+			print(r);
+			print(' ');
+		}
+		
+		print(eol);
+		
+		for(r : niz){
+			if(r == 3)
+				break;
+				
+			print(r);
+			print(' ');
+		}
+		
+		print(eol);
+		
+		niz[0] = 1;
+		niz[1] = 2;
+		niz[2] = 4;
+		niz[3] = 8;
+		niz[4] = 16;	
+		
+		nizch = new char[6];
+		
+		nizch[0] = 'a';
+		nizch[1] = 'b';
+		nizch[2] = 'c';
+		nizch[3] = 'd';
+		nizch[4] = 'e';
+		nizch[5] = 'f';
+		
+		j = -1;
+		for(ch : nizch){
+			j++;
+			if(ch == 'd')
+				continue;
+			
+			print(ch);
+			
+			for(i : niz){
+				
+				if(j == i)
+					continue;
+				
+				if(i >= 16)
+					break;
+					
+				print(i);
+			}
+				
+			print(' ');
+			
+			if(j >= 5)
+				break;
+		}
+		print(eol);
+		
+		
+		niz=new int[3];
+		niz[0]=1;
+		niz[1]=2;
+		niz[2]=3;
+		
+		nizch =new char[3];
+		
+		nizch[0]='a';
+		nizch[1]='b';
+		nizch[2]='c';
+
+		for(i:niz){
+			print(i);
+			
+			for(ch:nizch)
+				print(ch);
+			print(eol);
+		}
+		
+		print(eol);
+		
+		print('~');
+		print(eol);
+	}
+}
